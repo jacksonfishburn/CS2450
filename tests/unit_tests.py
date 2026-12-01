@@ -41,13 +41,13 @@ class Test4SignedIntAndMemory100(unittest.TestCase):
 
 class Test6SignedIntAndMemory250(unittest.TestCase):
     # --- WORD VALIDATION & MEMORY LOADING ---
-    def test_4SignedInt_valid_creation(self):
+    def test_6SignedInt_valid_creation(self):
         word = SignedInt("+123231", size=6)
         self.assertEqual(str(word), "+123231")
         self.assertEqual(word.get_command(), 123)
         self.assertEqual(word.get_pointer(), 231)
     
-    def test_4SignedInt_invalid_input(self):
+    def test_6SignedInt_invalid_input(self):
         with self.assertRaises(ValueError):
             SignedInt("+ABCDEF", size=6)
         with self.assertRaises(ValueError):
@@ -166,7 +166,7 @@ class TestArithmetic250(unittest.TestCase):
         self.cpu.set_memory_at(10, "+999999")
         self.cpu._acu.set_word("+000010")
         self.cpu.step()
-        # 999999 * 10 = 9999990 -> 99990 % 10000 = 999990
+        # 999999 * 10 = 9999990 -> 999990 % 100000 = 999990
         self.assertEqual(str(self.cpu.get_accumulator()), "999990")
 
     # --- DIVIDE (code 032) ---

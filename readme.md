@@ -20,7 +20,7 @@ python main.py
 
 ## How to use the GUI
 
-The window shows the accumulator, the instruction pointer, the loaded file name, memory addresses `00` through `99`, and a console.
+The window shows the accumulator, the instruction pointer, the loaded file name, memory addresses `000` through `249`, and a console.
 
 ### Load a File
 
@@ -49,7 +49,7 @@ The window shows the accumulator, the instruction pointer, the loaded file name,
 3. The first 3 digits (`+XXXxx`) of the **instruction** describe which *operation* to perform.
     - The sign of the **instruction** has no effect on its function but is conventionally positive.
 4. The last 3 digits (`+xxXXX`) describe which position in memory to *operate* on.
-    - There are 250 memory slots, from `00` through `249`.
+    - There are 250 memory slots, from `000` through `249`.
     - A program with `n` instructions occupies slots up to `n-1`.
     - Do not operate on memory slots below `n`.
 5. End the program with the `+4300` **instruction**.
@@ -60,15 +60,15 @@ The window shows the accumulator, the instruction pointer, the loaded file name,
 
 | Name       | Code      | Description |
 |------------|-----------|-------------|
-| READ       | `+10xx`   | Read a word from a dialog into the memory at `xx` |
-| WRITE      | `+11xx`   | Write a word from the memory at `xx` to the console |
-| LOAD       | `+20xx`   | Load a word from the memory at `xx` into the accumulator |
-| STORE      | `+21xx`   | Store a word from the accumulator into the memory at `xx` |
-| ADD        | `+30xx`   | Add a word from the memory at `xx` to the word in the accumulator (result stays in the accumulator) |
-| SUBTRACT   | `+31xx`   | Subtract a word from the memory at `xx` from the word in the accumulator (result stays in the accumulator) |
-| DIVIDE     | `+32xx`   | Divide the word in the accumulator by a word from the memory at `xx` (result stays in the accumulator) |
-| MULTIPLY   | `+33xx`   | Multiply a word from the memory at `xx` to the word in the accumulator (result stays in the accumulator) |
-| BRANCH     | `+40xx`   | Branch to the memory at `xx` |
-| BRANCHNEG  | `+41xx`   | Branch to the memory at `xx` if the accumulator is negative |
-| BRANCHZERO | `+42xx`   | Branch to the memory at `xx` if the accumulator is zero |
-| HALT       | `+43xx`   | Stop the program |
+| READ       | `+010xxx`   | Read a word from a dialog into the memory at `xxx` |
+| WRITE      | `+011xxx`   | Write a word from the memory at `xxx` to the console |
+| LOAD       | `+020xxx`   | Load a word from the memory at `xxx` into the accumulator |
+| STORE      | `+021xxx`   | Store a word from the accumulator into the memory at `xxx` |
+| ADD        | `+030xxx`   | Add a word from the memory at `xxx` to the word in the accumulator (result stays in the accumulator) |
+| SUBTRACT   | `+031xxx`   | Subtract a word from the memory at `xxx` from the word in the accumulator (result stays in the accumulator) |
+| DIVIDE     | `+032xxx`   | Divide the word in the accumulator by a word from the memory at `xxx` (result stays in the accumulator) |
+| MULTIPLY   | `+033xxx`   | Multiply a word from the memory at `xxx` to the word in the accumulator (result stays in the accumulator) |
+| BRANCH     | `+040xxx`   | Branch to the memory at `xxx` |
+| BRANCHNEG  | `+041xxx`   | Branch to the memory at `xxx` if the accumulator is negative |
+| BRANCHZERO | `+042xxx`   | Branch to the memory at `xxx` if the accumulator is zero |
+| HALT       | `+43xxx`   | Stop the program |
